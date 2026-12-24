@@ -167,6 +167,10 @@ rồi lặp lại bước 3, 5, 6 với `split_1_rnd2` thay cho `split_1_rnd1`.
 Cách nhanh hơn, cùng các lệnh trên: `python scripts/run_marason_baseline.py --datasets nplib1 --seeds 1 2 3`,
 tổng hợp bằng `python scripts/summarize_marason_baseline.py --datasets nplib1`.
 
+- Thiếu bộ nhớ GPU ở bước train cường độ: thêm `--inten-batch 4 --inten-grad-accumulate 4` (batch hiệu dụng 16 như config).
+- Script báo lỗi, không tự xoá, nếu thư mục `ckpt/gen` hoặc `ckpt/inten` sắp train đã có checkpoint, hoặc có `best-v*.ckpt`:
+  Lightning không ghi đè `best.ckpt` nên các bước sau sẽ đọc nhầm mô hình cũ. Cất thư mục cũ đi theo gợi ý rồi chạy lại.
+
 ---
 
 ## Ghi chú cho báo cáo
